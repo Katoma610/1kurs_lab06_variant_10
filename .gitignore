@@ -1,0 +1,77 @@
+# Build artifacts
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+
+# Debug / profiling
+*.gch
+*.pch
+*.d
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+vgcore.*
+core
+core.*
+
+# Build directories
+build/
+out/
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+.cache/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.vcxproj
+*.vcxproj.*
+*.sln
+*.suo
+*.user
+*.ipch
+
+# CLion / JetBrains
+.idea/
+cmake-build-*/
+
+# Editors
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Draw.io backups / exports
+*.drawio.bkp
+*.drawio.dtmp
+*-backup.drawio
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
