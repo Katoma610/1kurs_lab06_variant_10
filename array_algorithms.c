@@ -1,0 +1,51 @@
+#include "array_algorithms.h"
+#include <stdio.h>
+
+int get_min_idx(int* arr, int size, int start_idx, int* out) {
+    if (!arr || size <= 0 || !out || start_idx < 0 || start_idx >= size) {
+        return 1;
+    }
+
+    int min_idx = start_idx;
+    for (int i = start_idx; i < size; i++) {
+        if (arr[i] < arr[min_idx]) {
+            min_idx = i;
+        }
+    }
+
+    *out = min_idx;
+    return 0;
+}
+
+int swap_elems(int* arr, int size, int idx1, int idx2) {
+    if (!arr || size <= 0 || idx1 < 0 || idx2 < 0 || idx1 >= size || idx2 >= size) {
+        return 1;
+    }
+
+    int temp = arr[idx1];
+    arr[idx1] = arr[idx2];
+    arr[idx2] = temp;
+
+    return 0;
+}
+
+int selection_sort(int* arr, int size) {
+    if (!arr || size < 0) {
+        return 1;
+    }
+
+    for (int i = 0; i < size - 1; i++) {
+        int min_idx;
+        if (get_min_idx(arr, size, i, &min_idx)) {
+            puts("Couldn't get min index in array!");
+            return 1;
+        }
+
+        if (swap_elems(arr, size, i, min_idx)) {
+            puts("Couldn't swap array elements!");
+            return 1;
+        }
+    }
+
+    return 0;
+}
