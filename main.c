@@ -4,7 +4,7 @@ int main(void) {
     int n, k;
 
     printf("Enter number of leftovers N and shortage threshold K: ");
-    if (scanf("%d %d", &n, &n) != 2) {
+    if (scanf("%d %d", &n, &k) != 2) {
         printf("Invalid input!\n");
         return 1;
     }
