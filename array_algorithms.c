@@ -65,3 +65,15 @@ int find_first_idx_le(int* arr, int size, int threshold, int* out) {
     *out = -1;
     return 0;
 }
+
+int print_array(int* arr, int n) {
+    if (!arr || n < 0) {
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf(" %d", arr[i]);
+    }
+
+    return 0;
+}

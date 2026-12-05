@@ -1,3 +1,4 @@
+#include "array_algorithms.h"
 #include <stdio.h>
 
 int main(void) {
@@ -21,7 +22,27 @@ int main(void) {
 
     int arr[n];
     for (int i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
+        if (scanf("%d", &arr[i]) != 1) {
+            puts("Invalid array input!");
+            return 1;
+        }
+    }
+
+    int first_le_idx;
+    if (find_first_idx_le(arr, n, k, &first_le_idx) != 0) {
+        puts("Search failed.");
+    } else if (first_le_idx == -1) {
+        puts("No valid element found.");
+    } else {
+        printf("First leftover less or equal to K: arr[%d] = %d\n", first_le_idx, arr[first_le_idx]);
+    }
+
+    if (selection_sort(arr, n)) {
+        puts("Sorting failed.");
+    } else {
+        printf("Sorted array:");
+        print_array(arr, n);
+        putchar('\n');
     }
 
     return 0;
