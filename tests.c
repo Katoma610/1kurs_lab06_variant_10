@@ -84,6 +84,30 @@ void test_array_algorithms(void) {
     /* selection_sort: invalid arguments */
     assert(selection_sort(NULL, 5) == 1);
     assert(selection_sort(ascending, -1) == 1);
+
+    /* linear_search_idx: found at the beginning */
+    int search_arr[] = { 5, 1, 4, 1, 5 };
+    assert(linear_search_idx(search_arr, 5, 5, &idx) == 0);
+    assert(idx == 0);
+
+    /* linear_search_idx: found in the middle */
+    assert(linear_search_idx(search_arr, 5, 4, &idx) == 0);
+    assert(idx == 2);
+
+    /* linear_search_idx: first occurrence for duplicates */
+    assert(linear_search_idx(search_arr, 5, 1, &idx) == 0);
+    assert(idx == 1);
+
+    /* linear_search_idx: target not found */
+    assert(linear_search_idx(search_arr, 5, 9, &idx) == 0);
+    assert(idx == -1);
+
+    /* linear_search_idx: empty array, invalid array, size or out pointer */
+    assert(linear_search_idx(search_arr, 0, 5, &idx) == 0);
+    assert(idx == -1);
+    assert(linear_search_idx(NULL, 5, 5, &idx) == 1);
+    assert(linear_search_idx(search_arr, -1, 5, &idx) == 1);
+    assert(linear_search_idx(search_arr, 5, 5, NULL) == 1);
 }
 
 void run_tests(void) {
