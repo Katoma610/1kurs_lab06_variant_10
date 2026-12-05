@@ -49,3 +49,19 @@ int selection_sort(int* arr, int size) {
 
     return 0;
 }
+
+int linear_search_idx(int* arr, int size, int target, int* out) {
+    if (!arr || size < 0 || !out) {
+        return 1;
+    }
+
+    for (int i = 0; i < size; i++) {
+        if (arr[i] == target) {
+            *out = i;
+            return 0;
+        }
+    }
+
+    *out = -1;
+    return 0;
+}
