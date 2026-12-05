@@ -85,29 +85,31 @@ void test_array_algorithms(void) {
     assert(selection_sort(NULL, 5) == 1);
     assert(selection_sort(ascending, -1) == 1);
 
-    /* linear_search_idx: found at the beginning */
+    /* find_first_idx_le: first element equals threshold (<=) */
     int search_arr[] = { 5, 1, 4, 1, 5 };
-    assert(linear_search_idx(search_arr, 5, 5, &idx) == 0);
+    assert(find_first_idx_le(search_arr, 5, 5, &idx) == 0);
     assert(idx == 0);
 
-    /* linear_search_idx: found in the middle */
-    assert(linear_search_idx(search_arr, 5, 4, &idx) == 0);
+    /* find_first_idx_le: first matching element in the middle */
+    int middle_arr[] = { 9, 8, 3, 2 };
+    assert(find_first_idx_le(middle_arr, 4, 3, &idx) == 0);
     assert(idx == 2);
 
-    /* linear_search_idx: first occurrence for duplicates */
-    assert(linear_search_idx(search_arr, 5, 1, &idx) == 0);
+    /* find_first_idx_le: first occurrence among duplicates */
+    int duplicates_arr[] = { 4, 2, 2, 1 };
+    assert(find_first_idx_le(duplicates_arr, 4, 2, &idx) == 0);
     assert(idx == 1);
 
-    /* linear_search_idx: target not found */
-    assert(linear_search_idx(search_arr, 5, 9, &idx) == 0);
+    /* find_first_idx_le: no element not exceeding threshold */
+    assert(find_first_idx_le(search_arr, 5, 0, &idx) == 0);
     assert(idx == -1);
 
-    /* linear_search_idx: empty array, invalid array, size or out pointer */
-    assert(linear_search_idx(search_arr, 0, 5, &idx) == 0);
+    /* find_first_idx_le: empty array, invalid array, size or out pointer */
+    assert(find_first_idx_le(search_arr, 0, 5, &idx) == 0);
     assert(idx == -1);
-    assert(linear_search_idx(NULL, 5, 5, &idx) == 1);
-    assert(linear_search_idx(search_arr, -1, 5, &idx) == 1);
-    assert(linear_search_idx(search_arr, 5, 5, NULL) == 1);
+    assert(find_first_idx_le(NULL, 5, 5, &idx) == 1);
+    assert(find_first_idx_le(search_arr, -1, 5, &idx) == 1);
+    assert(find_first_idx_le(search_arr, 5, 5, NULL) == 1);
 }
 
 void run_tests(void) {

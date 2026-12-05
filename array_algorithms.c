@@ -50,13 +50,13 @@ int selection_sort(int* arr, int size) {
     return 0;
 }
 
-int linear_search_idx(int* arr, int size, int target, int* out) {
+int find_first_idx_le(int* arr, int size, int threshold, int* out) {
     if (!arr || size < 0 || !out) {
         return 1;
     }
 
     for (int i = 0; i < size; i++) {
-        if (arr[i] == target) {
+        if (arr[i] <= threshold) {
             *out = i;
             return 0;
         }
