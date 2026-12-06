@@ -77,3 +77,33 @@ int print_array(int* arr, int n) {
 
     return 0;
 }
+
+int binary_search_idx(int* arr, int size, int threshold, int* out_idx, int* out_count) {
+    if (!arr || size < 0 || !out_idx || !out_count) {
+        return 1;
+    }
+
+    int left = 0, right = size - 1;
+    while (left < right) {
+        int middle = (left + right) / 2;
+
+        if (arr[middle] < threshold) {
+            left = middle + 1;
+        } else if (arr[middle] >= threshold) {
+            right = middle;
+        }
+    }
+
+    if (left == size - 1 && arr[left] < threshold) {
+        *out_idx = size - 1;
+        *out_count = size;
+    } else if (left == 0 && size != 0 && arr[left] > threshold) {
+        *out_idx = -1;
+        *out_count = 0;
+    } else {
+        *out_idx = left - 1;
+        *out_count = left;
+    }
+
+    return 0;
+}
