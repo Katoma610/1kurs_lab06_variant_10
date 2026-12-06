@@ -1,3 +1,6 @@
+/*
+gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -g tests.c array_algorithms.c -o lab06_tests.exe
+*/
 #include "tests.h"
 #include "array_algorithms.h"
 #include <assert.h>

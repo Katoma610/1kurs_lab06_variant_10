@@ -1,3 +1,6 @@
+/*
+gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -g main.c array_algorithms.c -o lab06.exe
+*/
 #include "array_algorithms.h"
 #include <stdio.h>
 
