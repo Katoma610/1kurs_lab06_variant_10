@@ -37,12 +37,28 @@ int main(void) {
         printf("First leftover less or equal to K: arr[%d] = %d\n", first_le_idx, arr[first_le_idx]);
     }
 
+    int is_sorted = 1;
     if (selection_sort(arr, n)) {
         puts("Sorting failed.");
+        is_sorted = 0;
     } else {
         printf("Sorted array:");
         print_array(arr, n);
         putchar('\n');
+    }
+
+    int last_def_idx, def_count;
+    if (!is_sorted) {
+        puts("Cannot binary search unsorted array.");
+    } else if (binary_search_idx(arr, n, k, &last_def_idx, &def_count) != 0) {
+        puts("Binary search failed.");
+    } else if (def_count == n) {
+        printf("All %d leftovers are deficient.\n", n);
+    } else if (def_count == 0) {
+        puts("None are deficient.");
+    } else {
+        printf("Last deficient leftover: arr[%d] = %d, number of deficient leftovers: %d\n",
+               last_def_idx, arr[last_def_idx], def_count);
     }
 
     return 0;
