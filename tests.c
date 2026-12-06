@@ -110,6 +110,39 @@ void test_array_algorithms(void) {
     assert(find_first_idx_le(NULL, 5, 5, &idx) == 1);
     assert(find_first_idx_le(search_arr, -1, 5, &idx) == 1);
     assert(find_first_idx_le(search_arr, 5, 5, NULL) == 1);
+
+    /* binary_search_idx: all elements are deficient */
+    int all_deficient[] = { 1, 2, 3 };
+    int bin_idx, bin_count;
+    assert(binary_search_idx(all_deficient, 3, 10, &bin_idx, &bin_count) == 0);
+    assert(bin_idx == 2);
+    assert(bin_count == 3);
+
+    /* binary_search_idx: no deficient elements */
+    int none_deficient[] = { 5, 6, 7 };
+    assert(binary_search_idx(none_deficient, 3, 5, &bin_idx, &bin_count) == 0);
+    assert(bin_idx == -1);
+    assert(bin_count == 0);
+
+    /* binary_search_idx: threshold in the middle */
+    int sorted_mixed[] = { 1, 3, 5, 7 };
+    assert(binary_search_idx(sorted_mixed, 4, 5, &bin_idx, &bin_count) == 0);
+    assert(bin_idx == 1);
+    assert(bin_count == 2);
+
+    /* binary_search_idx: duplicates equal to threshold */
+    int threshold_duplicates[] = { 1, 5, 5, 5, 9 };
+    assert(binary_search_idx(threshold_duplicates, 5, 5, &bin_idx, &bin_count) == 0);
+    assert(bin_idx == 0);
+    assert(bin_count == 1);
+
+    /* binary_search_idx: empty array and invalid arguments */
+    assert(binary_search_idx(all_deficient, 0, 5, &bin_idx, &bin_count) == 0);
+    assert(bin_idx == -1);
+    assert(bin_count == 0);
+    assert(binary_search_idx(NULL, 3, 5, &bin_idx, &bin_count) == 1);
+    assert(binary_search_idx(all_deficient, 3, 5, NULL, &bin_count) == 1);
+    assert(binary_search_idx(all_deficient, 3, 5, &bin_idx, NULL) == 1);
 }
 
 void run_tests(void) {
