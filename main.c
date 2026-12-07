@@ -24,6 +24,7 @@ int main(void) {
     }
 
     int arr[n];
+    printf("Enter %d leftovers: ", n);
     for (int i = 0; i < n; i++) {
         if (scanf("%d", &arr[i]) != 1 || arr[i] < 0) {
             puts("Invalid array input!");
